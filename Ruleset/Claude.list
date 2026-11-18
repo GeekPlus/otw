@@ -1,15 +1,43 @@
 # > Claude
 
+# ==========================================
+# Anthropic / Claude 完整分流规则集
+# 覆盖：Web主站、API、Claude Code、MCP沙盒、Artifacts、CDN、反欺诈风控与遥测
+# ==========================================
+
+# --- 1. 核心主域与服务 ---
+DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
-DOMAIN-SUFFIX,anthropic.com
-DOMAIN-SUFFIX,sentry.io
-DOMAIN-SUFFIX,siftscience.com
-DOMAIN-SUFFIX,servd-anthropic-website.b-cdn.net
+DOMAIN-SUFFIX,clau.de
+DOMAIN-SUFFIX,claude.new
+
+# --- 2. 文件存储、静态资源与 CDN ---
 DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN-SUFFIX,servd-anthropic-website.b-cdn.net
+
+# --- 3. Artifacts 与 MCP 沙盒隔离域 ---
+DOMAIN-SUFFIX,claude.site
+DOMAIN-SUFFIX,claudepages.dev
 DOMAIN-SUFFIX,claudemcpclient.com
 DOMAIN-SUFFIX,claudemcpcontent.com
+
+# --- 4. 支付风控、遥测、客服与统计依赖 ---
+DOMAIN-SUFFIX,siftscience.com
+DOMAIN-SUFFIX,sentry.io
+DOMAIN-SUFFIX,intercom.io
 DOMAIN-SUFFIX,intercomcdn.com
 DOMAIN-SUFFIX,cdn.usefathom.com
 DOMAIN-SUFFIX,datadog.pool.ntp.org
-DOMAIN-KEYWORD,datadoghq.com
+DOMAIN-KEYWORD,datadoghq
+DOMAIN-SUFFIX,statsig.com
+DOMAIN-SUFFIX,statsigapi.net
+
+# --- 5. 官方 ASN IP 段兜底 (建议保留 no-resolve) ---
+IP-CIDR,160.79.104.0/21,no-resolve
+IP-CIDR6,2607:6bc0::/32,no-resolve
+
+# --- 6. 兜底 ---
+DOMAIN-KEYWORD,claude
+DOMAIN-KEYWORD,anthropic
+
