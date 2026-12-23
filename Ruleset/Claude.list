@@ -6,38 +6,65 @@
 # ==========================================
 
 # --- 1. 核心主域与服务 ---
-DOMAIN-SUFFIX,anthropic.com
-DOMAIN-SUFFIX,claude.ai
-DOMAIN-SUFFIX,claude.com
-DOMAIN-SUFFIX,clau.de
-DOMAIN-SUFFIX,claude.new
+DOMAIN-SUFFIX,anthropic.com,Claude
+DOMAIN-SUFFIX,claude.ai,Claude
+DOMAIN-SUFFIX,claude.com,Claude
+DOMAIN-SUFFIX,claude.app,Claude
+DOMAIN-SUFFIX,claude.dev,Claude
+DOMAIN-SUFFIX,claude.site,Claude
+DOMAIN-SUFFIX,claude.new,Claude
+DOMAIN-SUFFIX,clau.de,Claude
+DOMAIN-SUFFIX,claudeacademy.com,Claude
+DOMAIN-SUFFIX,chatbotclaude.com,Claude
+DOMAIN-SUFFIX,claudestudio.com,Claude
+DOMAIN-SUFFIX,ant.dev,Claude
+DOMAIN-SUFFIX,anthropic.team,Claude
+DOMAIN-SUFFIX,antspace.dev,Claude
+DOMAIN-SUFFIX,anthropic.auth0.com,Claude
+DOMAIN-SUFFIX,anthropic-com.ghost.io,Claude
+DOMAIN-SUFFIX,anthropic.com.cdn.cloudflare.net,Claude
 
 # --- 2. 文件存储、静态资源与 CDN ---
-DOMAIN-SUFFIX,claudeusercontent.com
-DOMAIN-SUFFIX,servd-anthropic-website.b-cdn.net
+DOMAIN-SUFFIX,claudeusercontent.com,Claude
+DOMAIN-SUFFIX,servd-anthropic-website.b-cdn.net,Claude
 
 # --- 3. Artifacts 与 MCP 沙盒隔离域 ---
-DOMAIN-SUFFIX,claude.site
-DOMAIN-SUFFIX,claudepages.dev
-DOMAIN-SUFFIX,claudemcpclient.com
-DOMAIN-SUFFIX,claudemcpcontent.com
+DOMAIN-SUFFIX,claudepages.dev,Claude
+DOMAIN-SUFFIX,claudemcpclient.com,Claude
+DOMAIN-SUFFIX,claudemcpcontent.com,Claude
 
 # --- 4. 支付风控、遥测、客服与统计依赖 ---
-DOMAIN-SUFFIX,siftscience.com
-DOMAIN-SUFFIX,sentry.io
-DOMAIN-SUFFIX,intercom.io
-DOMAIN-SUFFIX,intercomcdn.com
-DOMAIN-SUFFIX,cdn.usefathom.com
-DOMAIN-SUFFIX,datadog.pool.ntp.org
-DOMAIN-KEYWORD,datadoghq
-DOMAIN-SUFFIX,statsig.com
-DOMAIN-SUFFIX,statsigapi.net
+DOMAIN-SUFFIX,siftscience.com,Claude
+DOMAIN-SUFFIX,sentry.io,Claude
+DOMAIN-SUFFIX,us.sentry.io,Claude
+DOMAIN-SUFFIX,intercom.io,Claude
+DOMAIN-SUFFIX,intercomcdn.com,Claude
+DOMAIN-SUFFIX,intercomassets.com,Claude
+DOMAIN-SUFFIX,intercom-messenger.com,Claude
+DOMAIN-SUFFIX,usefathom.com,Claude
+DOMAIN-SUFFIX,cdn.usefathom.com,Claude
+DOMAIN-SUFFIX,datadog.pool.ntp.org,Claude
+DOMAIN-SUFFIX,us5.datadoghq.com,Claude
+DOMAIN-SUFFIX,browser-intake-us5-datadoghq.com,Claude
+DOMAIN-KEYWORD,datadoghq,Claude
+DOMAIN-SUFFIX,statsig.com,Claude
+DOMAIN-SUFFIX,statsigapi.net,Claude
+DOMAIN-SUFFIX,r.stripe.com,Claude
+DOMAIN-SUFFIX,fcmtoken.googleapis.com,Claude
 
-# --- 5. 官方 ASN IP 段兜底 (建议保留 no-resolve) ---
-IP-CIDR,160.79.104.0/21,no-resolve
-IP-CIDR6,2607:6bc0::/32,no-resolve
+# --- 5. 人机验证 / KYC（按需保留） ---
+DOMAIN-SUFFIX,hcaptcha.com,Claude
+DOMAIN,challenges.cloudflare.com,Claude
+DOMAIN-SUFFIX,withpersona.com,Claude
+DOMAIN-SUFFIX,yoti.com,Claude
 
-# --- 6. 兜底 ---
-DOMAIN-KEYWORD,claude
-DOMAIN-KEYWORD,anthropic
+# --- 6. IP 段兜底 ---
+IP-CIDR,160.79.104.0/21,Claude,no-resolve
+IP-CIDR6,2607:6bc0::/32,Claude,no-resolve
+IP-CIDR,34.8.0.0/16,Claude,no-resolve
+IP-CIDR,153.61.208.0/20,Claude,no-resolve
+IP-CIDR,153.61.224.0/22,Claude,no-resolve
 
+# --- 7. 关键字兜底（建议放最后，防误伤） ---
+DOMAIN-KEYWORD,claude,Claude
+DOMAIN-KEYWORD,anthropic,Claude
